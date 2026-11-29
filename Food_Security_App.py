@@ -4,67 +4,91 @@ import plotly.express as px
 
 st.set_page_config(page_title="VELAAN", page_icon="🥬", layout="wide")
 
-# --- TRANSLATIONS ---
+# --- FULL TRANSLATION ---
 LANG = {
-    "Tamil": {"title": "🥬 VELAAN - Unave Paadhukaappu", "subtitle": "Dhinamum Unmaiyaana Vilaiyil Saththana Unavu!", "city": "Nagaraththai Thervu Seyyavum", "veg": "Kaaikari Thervu Seyyavum", "price": "Indru Vilai", "graph": "7 Naal Vilai Nilai", "shop": "Kadail Vangavum", "per": " / Kg", "climate": "🌦️ Indru Climate", "reason": "📈 Vilai Maara Kaaranam"},
-    "English": {"title": "🥬 VELAAN - Food Security", "subtitle": "Healthy Food at Daily Fair Price!", "city": "Select City", "veg": "Select Vegetable", "price": "Today's Price", "graph": "7 Days Price Trend", "shop": "Buy in Shop", "per": " / Kg", "climate": "🌦️ Today's Climate", "reason": "📈 Reason for Price Change"},
-    "Telugu": {"title": "🥬 VELAAN - Aahara Bhadratu", "subtitle": "Roju Sariyaina Dhara lo Aarogyakaramaina Aharam!", "city": "Nagaranni Enchukondi", "veg": "Kooragayalu Enchukondi", "price": "Ee Roju Dhara", "graph": "7 Rojula Dhara Trend", "shop": "Shop lo Konandi", "per": " / Kg", "climate": "🌦️ Ee Roju Vathavaranam", "reason": "📈 Dhara Maarina Kaaranam"},
-    "Malayalam": {"title": "🥬 VELAAN - Bhashya Suraksha", "subtitle": "Dhinavum Nyayamayamaya Vilayil Arogya Bhakshanam!", "city": "Nagarathil Theranjedukkuka", "veg": "Pachakkari Theranjedukkuka", "price": "Innu Vila", "graph": "7 Divasathe Vila", "shop": "Kadayil Ninnu Vanguka", "per": " / Kg", "climate": "🌦️ Innu Kalavastha", "reason": "📈 Vila Maarunna Kaaranam"},
-    "Kannada": {"title": "🥬 VELAAN - Aahara Suraksha", "subtitle": "Prathidina Nyayavada Belelyalli Arogyakara Aahara!", "city": "Nagaravannu Aayke Maadi", "veg": "Tharakari Aayke Maadi", "price": "Indu Bele", "graph": "7 Dina Bele Trend", "shop": "Angadiyalli Kharidisi", "per": " / Kg", "climate": "🌦️ Indu Havaamaana", "reason": "📈 Bele Badalavane Kaarana"},
-    "Hindi": {"title": "🥬 VELAAN - Khadya Suraksha", "subtitle": "Roz Sahi Daam Par Swasth Bhojan!", "city": "Shahar Chunein", "veg": "Sabzi Chunein", "price": "Aaj Ka Daam", "graph": "7 Din Ka Daam Trend", "shop": "Dukaan Se Kharidein", "per": " / Kg", "climate": "🌦️ Aaj Ka Mausam", "reason": "📈 Daam Badalne Ka Kaaran"},
+ "Tamil": {"title": "🥬 வேளாண் - உணவு பாதுகாப்பு", "subtitle": "தினமும் நியாயமான விலையில் ஆரோக்கியமான உணவு!", "lang_label": "மொழி தேர்வு செய்யவும்", "city_label": "நகரத்தை தேர்வு செய்யவும்", "veg_label": "காய்கறி தேர்வு செய்யவும்", "price": "இன்று விலை", "graph": "7 நாள் விலை நிலை", "shop": "கடையில் வாங்கவும்", "per": "/ கிலோ", "climate": "🌦️ இன்று காலநிலை", "reason": "📈 விலை மாற காரணம்", "days": ["திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி","ஞாயிறு"]},
+ "English": {"title": "🥬 VELAAN - Food Security", "subtitle": "Healthy Food at Daily Fair Price!", "lang_label": "Select Language", "city_label": "Select City", "veg_label": "Select Vegetable", "price": "Today's Price", "graph": "7 Days Price Trend", "shop": "Buy in Shop", "per": " / Kg", "climate": "🌦️ Today's Climate", "reason": "📈 Reason for Price Change", "days": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},
+ "Telugu": {"title": "🥬 వేలాన్ - ఆహార భద్రత", "subtitle": "రోజూ సరైన ధరలో ఆరోగ్యకరమైన ఆహారం!", "lang_label": "భాష ఎంచుకోండి", "city_label": "నగరం ఎంచుకోండి", "veg_label": "కూరగాయలు ఎంచుకోండి", "price": "ఈ రోజు ధర", "graph": "7 రోజుల ధర ట్రెండ్", "shop": "షాప్ లో కొనండి", "per": " / Kg", "climate": "🌦️ ఈ రోజు వాతావరణం", "reason": "📈 ధర మారిన కారణం", "days": ["సోమ","మంగళ","బుధ","గురు","శుక్ర","శని","ఆది"]},
+ "Malayalam": {"title": "🥬 വേളാൺ - ഭക്ഷ്യ സുരക്ഷ", "subtitle": "ദിനവും ന്യായമായ വിലയിൽ ആരോഗ്യ ഭക്ഷണം!", "lang_label": "ഭാഷ തിരഞ്ഞെടുക്കുക", "city_label": "നഗരം തിരഞ്ഞെടുക്കുക", "veg_label": "പച്ചക്കറി തിരഞ്ഞെടുക്കുക", "price": "ഇന്നത്തെ വില", "graph": "7 ദിവസത്തെ വില", "shop": "കടയിൽ നിന്ന് വാങ്ങുക", "per": " / Kg", "climate": "🌦️ ഇന്നത്തെ കാലാവസ്ഥ", "reason": "📈 വില മാറാനുള്ള കാരണം", "days": ["തിങ്കൾ","ചൊവ്വ","ബുധൻ","വ്യാഴം","വെള്ളി","ശനി","ഞായർ"]},
+ "Kannada": {"title": "🥬 ವೇಳಾಣ್ - ಆಹಾರ ಸುರಕ್ಷೆ", "subtitle": "ಪ್ರತಿದಿನ ನ್ಯಾಯವಾದ ಬೆಲೆಯಲ್ಲಿ ಆರೋಗ್ಯಕರ ಆಹಾರ!", "lang_label": "ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ", "city_label": "ನಗರ ಆಯ್ಕೆ ಮಾಡಿ", "veg_label": "ತರಕಾರಿ ಆಯ್ಕೆ ಮಾಡಿ", "price": "ಇಂದಿನ ಬೆಲೆ", "graph": "7 ದಿನದ ಬೆಲೆ ಟ್ರೆಂಡ್", "shop": "ಅಂಗಡಿಯಲ್ಲಿ ಖರೀದಿಸಿ", "per": " / Kg", "climate": "🌦️ ಇಂದಿನ ಹವಾಮಾನ", "reason": "📈 ಬೆಲೆ ಬದಲಾಗಲು ಕಾರಣ", "days": ["ಸೋಮ","ಮಂಗಳ","ಬುಧ","ಗುರು","ಶುಕ್ರ","ಶನಿ","ಭಾನು"]},
+ "Hindi": {"title": "🥬 वेलान - खाद्य सुरक्षा", "subtitle": "रोज सही दाम पर स्वस्थ भोजन!", "lang_label": "भाषा चुनें", "city_label": "शहर चुनें", "veg_label": "सब्जी चुनें", "price": "आज का दाम", "graph": "7 दिन का दाम ट्रेंड", "shop": "दुकान से खरीदें", "per": " / Kg", "climate": "🌦️ आज का मौसम", "reason": "📈 दाम बदलने का कारण", "days": ["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"]},
 }
 
-lang_choice = st.sidebar.selectbox("Language / Mozhi", ["Tamil", "English", "Telugu", "Malayalam", "Kannada", "Hindi"])
+# --- CITY NAMES IN ALL LANGUAGES ---
+CITIES = {
+ "Chennai": {"Tamil": "சென்னை", "English": "Chennai", "Telugu": "చెన్నై", "Malayalam": "ചെന്നൈ", "Kannada": "ಚೆನ್ನೈ", "Hindi": "चेन्नई"},
+ "Madurai": {"Tamil": "மதுரை", "English": "Madurai", "Telugu": "మధురై", "Malayalam": "മധുരൈ", "Kannada": "ಮಧುರೈ", "Hindi": "मदुरै"},
+ "Coimbatore": {"Tamil": "கோயம்புத்தூர்", "English": "Coimbatore", "Telugu": "కోయంబత్తూర్", "Malayalam": "കോയമ്പത്തൂർ", "Kannada": "ಕೊಯಮತ್ತೂರು", "Hindi": "कोयंबटूर"},
+ "Trichy": {"Tamil": "திருச்சி", "English": "Trichy", "Telugu": "త్రిచ్చి", "Malayalam": "ത്രിച്ചി", "Kannada": "ತಿರುಚ್ಚಿ", "Hindi": "त्रिची"},
+ "Salem": {"Tamil": "சேலம்", "English": "Salem", "Telugu": "సేలం", "Malayalam": "സേലം", "Kannada": "ಸೇಲಂ", "Hindi": "सेलम"},
+ "Erode": {"Tamil": "ஈரோடு", "English": "Erode", "Telugu": "ఈరోడ్", "Malayalam": "ഈറോഡ്", "Kannada": "ಈರೋಡ್", "Hindi": "इरोड"},
+ "Tirunelveli": {"Tamil": "திருநெல்வேலி", "English": "Tirunelveli", "Telugu": "తిరునెల్వేలి", "Malayalam": "തിരുനെൽവേലി", "Kannada": "ತಿರುನೆಲ್ವೇಲಿ", "Hindi": "तिरुनेलवेली"},
+}
+
+# --- VEG NAMES IN ALL LANGUAGES ---
+VEGS = {
+ "onion": {"Tamil": "வெங்காயம்", "English": "Onion", "Telugu": "ఉల్లిపాయ", "Malayalam": "സവാള", "Kannada": "ಈರುಳ್ಳಿ", "Hindi": "प्याज", "price": 32},
+ "tomato": {"Tamil": "தக்காளி", "English": "Tomato", "Telugu": "టమాటా", "Malayalam": "തക്കാളി", "Kannada": "ಟೊಮೆಟೊ", "Hindi": "टमाटर", "price": 28},
+ "potato": {"Tamil": "உருளைக்கிழங்கு", "English": "Potato", "Telugu": "బంగాళాదుంప", "Malayalam": "ഉരുളക്കിഴങ്ങ്", "Kannada": "ಆಲೂಗಡ್ಡೆ", "Hindi": "आलू", "price": 40},
+ "carrot": {"Tamil": "கேரட்", "English": "Carrot", "Telugu": "క్యారెట్", "Malayalam": "കാരറ്റ്", "Kannada": "ಕ್ಯಾರೆಟ್", "Hindi": "गाजर", "price": 45},
+ "brinjal": {"Tamil": "கத்திரிக்காய்", "English": "Brinjal", "Telugu": "వంకాయ", "Malayalam": "വഴുതന", "Kannada": "ಬದನೆಕಾಯಿ", "Hindi": "बैंगन", "price": 35},
+ "ladiesfinger": {"Tamil": "வெண்டைக்காய்", "English": "Ladies Finger", "Telugu": "బెండకాయ", "Malayalam": "വെണ്ടക്ക", "Kannada": "ಬೆಂಡೆಕಾಯಿ", "Hindi": "भिंडी", "price": 30},
+ "cabbage": {"Tamil": "முட்டைக்கோஸ்", "English": "Cabbage", "Telugu": "క్యాబేజీ", "Malayalam": "കാബേജ്", "Kannada": "ಎಲೆಕೋಸು", "Hindi": "पत्ता गोभी", "price": 22},
+ "beans": {"Tamil": "பீன்ஸ்", "English": "Beans", "Telugu": "బీన్స్", "Malayalam": "ബീൻസ്", "Kannada": "ಬೀನ್ಸ್", "Hindi": "बीन्स", "price": 55},
+}
+
+CLIMATE = {
+ "Chennai": {"Tamil": "32°C, வெயில் அதிகம், லேசான மழை வாய்ப்பு", "English": "32°C, Very Hot, Light Rain Chance", "Telugu": "32°C, వేడి ఎక్కువ, తేలికపాటి వాన", "Malayalam": "32°C, ചൂട് കൂടുതൽ, ചെറിയ മഴ സാധ്യത", "Kannada": "32°C, ಬಿಸಿ ಜಾಸ್ತಿ, ಸಣ್ಣ ಮಳೆ ಸಾಧ್ಯತೆ", "Hindi": "32°C, बहुत गर्मी, हल्की बारिश की संभावना"},
+ "Madurai": {"Tamil": "33°C, வெயில், வறண்டது", "English": "33°C, Hot, Dry", "Telugu": "33°C, వేడి, పొడి", "Malayalam": "33°C, ചൂട്, വരണ്ടത്", "Kannada": "33°C, ಬಿಸಿ, ಒಣ", "Hindi": "33°C, गर्मी, सूखा"},
+ "Coimbatore": {"Tamil": "29°C, நல்ல காலநிலை, மேகமூட்டம்", "English": "29°C, Pleasant, Cloudy", "Telugu": "29°C, మంచి వాతావరణం, మేఘం", "Malayalam": "29°C, നല്ല കാലാവസ്ഥ, മേഘം", "Kannada": "29°C, ಒಳ್ಳೆ ಹವಾಮಾನ, ಮೋಡ", "Hindi": "29°C, अच्छा मौसम, बादल"},
+ "Trichy": {"Tamil": "32°C, வெயில் & ஈரப்பதம்", "English": "32°C, Hot & Humid", "Telugu": "32°C, వేడి & తేమ", "Malayalam": "32°C, ചൂട് & ഈർപ്പം", "Kannada": "32°C, ಬಿಸಿ & ತೇವ", "Hindi": "32°C, गर्मी & नमी"},
+ "Salem": {"Tamil": "30°C, நல்ல காற்று", "English": "30°C, Pleasant, Light Breeze", "Telugu": "30°C, మంచి గాలి", "Malayalam": "30°C, നല്ല കാറ്റ്", "Kannada": "30°C, ಒಳ್ಳೆ ಗಾಳಿ", "Hindi": "30°C, अच्छी हवा"},
+ "Erode": {"Tamil": "31°C, வெயில், வறண்டது", "English": "31°C, Hot, Dry", "Telugu": "31°C, వేడి, పొడి", "Malayalam": "31°C, ചൂട്, വരണ്ടത്", "Kannada": "31°C, ಬಿಸಿ, ಒಣ", "Hindi": "31°C, गर्मी, सूखा"},
+ "Tirunelveli": {"Tamil": "31°C, காற்று, லேசான மழை", "English": "31°C, Windy, Light Rain", "Telugu": "31°C, గాలి, తేలికపాటి వాన", "Malayalam": "31°C, കാറ്റ്, ചെറിയ മഴ", "Kannada": "31°C, ಗಾಳಿ, ಸಣ್ಣ ಮಳೆ", "Hindi": "31°C, हवा, हल्की बारिश"},
+}
+
+REASON = {
+ "onion": {"Tamil": "மழை காரணமாக சப்ளை குறைந்ததால் விலை உயர்ந்துள்ளது.", "English": "Price increased due to low supply because of rain.", "Telugu": "వానవల్ల సప్లై తగ్గడం వల్ల ధర పెరిగింది.", "Malayalam": "മഴ കാരണം സപ്ലൈ കുറഞ്ഞതിനാൽ വില കൂടി.", "Kannada": "ಮಳೆ ಕಾರಣ ಸಪ್ಲೈ ಕಡಿಮೆಯಾಗಿ ಬೆಲೆ ಏರಿದೆ.", "Hindi": "बारिश के कारण सप्लाई कम होने से दाम बढ़ा है।"},
+ "tomato": {"Tamil": "புது வரத்து வந்ததால் விலை குறைந்துள்ளது.", "English": "Price decreased due to new arrival.", "Telugu": "కొత్త వరత్తు రావడం వల్ల ధర తగ్గింది.", "Malayalam": "പുതിയ വരവ് വന്നതിനാൽ വില കുറഞ്ഞു.", "Kannada": "ಹೊಸ ವರವು ಬಂದಿದ್ದರಿಂದ ಬೆಲೆ ಕಡಿಮೆಯಾಗಿದೆ.", "Hindi": "नई आवक से दाम कम हुआ है।"},
+ "potato": {"Tamil": "வெளியூரில் இருந்து வருவதால் போக்குவரத்து செலவு அதிகம்.", "English": "Transport cost is high as it comes from other states.", "Telugu": "వేరే రాష్ట్రం నుండి వస్తుంది కాబట్టి ట్రాన్స్‌పోర్ట్ ఎక్కువ.", "Malayalam": "മറ്റ് സംസ്ഥാനത്ത് നിന്ന് വരുന്നതിനാൽ ട്രാൻസ്പോർട്ട് കൂടുതൽ.", "Kannada": "ಬೇರೆ ರಾಜ್ಯದಿಂದ ಬರುವುದರಿಂದ ಟ್ರಾನ್ಸ್ಪೋರ್ಟ್ ಜಾಸ್ತಿ.", "Hindi": "दूसरे राज्य से आने से ट्रांसपोर्ट खर्च ज़्यादा है।"},
+ "carrot": {"Tamil": "ஊட்டியில் மழை காரணமாக விலை உயர்ந்துள்ளது.", "English": "Price increased due to rain in Ooty.", "Telugu": "ఊటీలో వానవల్ల ధర పెరిగింది.", "Malayalam": "ഊട്ടിയിൽ മഴ കാരണം വില കൂടി.", "Kannada": "ಊಟಿಯಲ್ಲಿ ಮಳೆ ಕಾರಣ ಬೆಲೆ ಏರಿದೆ.", "Hindi": "ऊटी में बारिश के कारण दाम बढ़ा है।"},
+ "brinjal": {"Tamil": "உள்ளூரில் நல்ல விளைச்சல் - விலை நிலையானது.", "English": "Good local harvest - Price stable.", "Telugu": "లోకల్ లో మంచి పంటలు - ధర స్థిరం.", "Malayalam": "ലോക്കലിൽ നല്ല വിളവ് - വില സ്ഥിരം.", "Kannada": "ಲೋಕಲ್ ಅಲ್ಲಿ ಒಳ್ಳೆ ಬೆಳೆ - ಬೆಲೆ ಸ್ಥಿರ.", "Hindi": "लोकल में अच्छी फसल - दाम स्थिर है।"},
+ "ladiesfinger": {"Tamil": "தேவை அதிகம் ஆனால் சப்ளை சாதாரணம்.", "English": "Demand is high but Supply is normal.", "Telugu": "డిమాండ్ ఎక్కువ కానీ సప్లై నార్మల్.", "Malayalam": "ഡിമാൻഡ് കൂടുതൽ പക്ഷേ സപ്ലൈ നോർമൽ.", "Kannada": "ಡಿಮಾಂಡ್ ಜಾಸ್ತಿ ಆದ್ರೆ ಸಪ್ಲೈ ನಾರ್ಮಲ್.", "Hindi": "डिमांड ज़्यादा है पर सप्लाई नॉर्मल है।"},
+ "cabbage": {"Tamil": "சீசன் நேரம் - நல்ல சப்ளை, விலை குறைவு.", "English": "Season time - Good supply, Low price.", "Telugu": "సీజన్ టైం - మంచి సప్లై, తక్కువ ధర.", "Malayalam": "സീസൺ ടൈം - നല്ല സപ്ലൈ, കുറഞ്ഞ വില.", "Kannada": "ಸೀಸನ್ ಟೈಂ - ಒಳ್ಳೆ ಸಪ್ಲೈ, ಕಡಿಮೆ ಬೆಲೆ.", "Hindi": "सीजन टाइम - अच्छा सप्लाई, कम दाम।"},
+ "beans": {"Tamil": "மலை பகுதியில் மழை - சப்ளை குறைவு.", "English": "Rain in Hill Station - Low supply.", "Telugu": "హిల్ స్టేషన్ లో వానం - తక్కువ సప్లై.", "Malayalam": "ഹിൽ സ്റ്റേഷനിൽ മഴ - കുറഞ്ഞ സപ്ലൈ.", "Kannada": "ಹಿಲ್ ಸ್ಟೇಷನ್ ಅಲ್ಲಿ ಮಳೆ - ಕಡಿಮೆ ಸಪ್ಲೈ.", "Hindi": "हिल स्टेशन में बारिश - कम सप्लाई।"},
+}
+
+lang_choice = st.sidebar.selectbox("Language", ["Tamil", "English", "Telugu", "Malayalam", "Kannada", "Hindi"])
 T = LANG[lang_choice]
 
-city = st.sidebar.selectbox(T["city"], ["Chennai", "Madurai", "Coimbatore", "Trichy", "Salem", "Erode", "Tirunelveli"])
+city_keys = list(CITIES.keys())
+city_display = [CITIES[k][lang_choice] for k in city_keys]
+city_sel_display = st.sidebar.selectbox(T["city_label"], city_display)
+city_key = city_keys[city_display.index(city_sel_display)]
 city_price = {"Chennai": 1.0, "Madurai": 0.9, "Coimbatore": 0.95, "Trichy": 0.88, "Salem": 0.85, "Erode": 0.82, "Tirunelveli": 0.87}
 
-# --- CLIMATE - ELLA LANGUAGE LAYUM ---
-CLIMATE = {
-    "Chennai": {"Tamil": "32°C, Veyil Adhigam, Light Mazhai Vaippu", "English": "32°C, Humid, Light Rain Chance, Very Hot", "Telugu": "32°C, Vedi, Light Vaanaku Avakasam", "Malayalam": "32°C, Choodu, Light Mazha Sadhyatha", "Kannada": "32°C, Bisi, Light Male Sadhyathe", "Hindi": "32°C, Garmi, Halki Baarish Ki Sambhavna"},
-    "Madurai": {"Tamil": "33°C, Veyil, Dry", "English": "33°C, Hot, Dry", "Telugu": "33°C, Vedi, Podi", "Malayalam": "33°C, Choodu, Varandu", "Kannada": "33°C, Bisi, Ona", "Hindi": "33°C, Garmi, Sookha"},
-    "Coimbatore": {"Tamil": "29°C, Nalla Climate, Cloudy", "English": "29°C, Pleasant, Cloudy", "Telugu": "29°C, Manchi Vathavaranam, Megham", "Malayalam": "29°C, Nalla Kalavastha, Megham", "Kannada": "29°C, Olle Havaamaana, Moda", "Hindi": "29°C, Achha Mausam, Badal"},
-    "Trichy": {"Tamil": "32°C, Veyil & Humidity", "English": "32°C, Hot & Humid", "Telugu": "32°C, Vedi & Humidity", "Malayalam": "32°C, Choodu & Humidity", "Kannada": "32°C, Bisi & Humidity", "Hindi": "32°C, Garmi & Nami"},
-    "Salem": {"Tamil": "30°C, Nalla Kaatru", "English": "30°C, Pleasant, Light Breeze", "Telugu": "30°C, Manchi Gaali", "Malayalam": "30°C, Nalla Kaatru", "Kannada": "30°C, Olle Gaali", "Hindi": "30°C, Achhi Hawa"},
-    "Erode": {"Tamil": "31°C, Veyil, Dry", "English": "31°C, Hot, Dry", "Telugu": "31°C, Vedi, Podi", "Malayalam": "31°C, Choodu, Varandu", "Kannada": "31°C, Bisi, Ona", "Hindi": "31°C, Garmi, Sookha"},
-    "Tirunelveli": {"Tamil": "31°C, Kaatru, Light Mazhai", "English": "31°C, Windy, Light Rain", "Telugu": "31°C, Gaali, Light Vaanam", "Malayalam": "31°C, Kaatru, Light Mazha", "Kannada": "31°C, Gaali, Light Male", "Hindi": "31°C, Hawa, Halki Baarish"},
-}
+veg_keys = list(VEGS.keys())
+veg_display = [VEGS[k][lang_choice] for k in veg_keys]
+veg_sel_display = st.selectbox(T["veg_label"], veg_display)
+veg_key = veg_keys[veg_display.index(veg_sel_display)]
 
-# --- REASON - ELLA LANGUAGE LAYUM ---
-REASON = {
-    "Onion (Vengayam)": {"Tamil": "Mazhai kaaranamaaga Supply kurainthathaal vilai uyarnthullathu.", "English": "Price increased due to low supply because of rain.", "Telugu": "Vaanavalla Supply thaggadam valla Dhara perigindi.", "Malayalam": "Mazha kaaranam Supply kuranjathinal Vila uyarnnu.", "Kannada": "Male kaaranadinda Supply kadimeyagi Bele heride.", "Hindi": "Baarish ke kaaran Supply kam hone se Daam badha hai."},
-    "Tomato (Thakkali)": {"Tamil": "Pudhu Varaththu vanthathaal vilai kurainthullathu.", "English": "Price decreased due to new arrival.", "Telugu": "Kotha Varathu vachadam valla Dhara thaggindi.", "Malayalam": "Puthiya Varavu vanathinal Vila kuranju.", "Kannada": "Hosa Varavu bandiddarinda Bele kadimeyagide.", "Hindi": "Nayi Aamad se Daam kam hua hai."},
-    "Potato (Urulaikizhangu)": {"Tamil": "Veliyoorilirundhu varuvathaal Transport selavu adhigam.", "English": "Transport cost is high as it comes from other states.", "Telugu": "Verre State nundi vasthundi kabatti Transport ekkuva.", "Malayalam": "Mattu State il ninnu varunnathinal Transport kooduthal.", "Kannada": "Bere State inda baruvudarinda Transport jasthi.", "Hindi": "Dusre State se aane se Transport kharcha zyada hai."},
-    "Carrot (Carrot)": {"Tamil": "Ooty la Mazhai kaaranamaaga vilai uyarnthullathu.", "English": "Price increased due to rain in Ooty.", "Telugu": "Ooty lo Vaanavalla Dhara perigindi.", "Malayalam": "Ooty il Mazha kaaranam Vila uyarnnu.", "Kannada": "Ooty alli Male kaaranadinda Bele heride.", "Hindi": "Ooty me Baarish ke kaaran Daam badha hai."},
-    "Brinjal (Kathirikkai)": {"Tamil": "Local la nalla vilaischal - Vilai stable.", "English": "Good local harvest - Price stable.", "Telugu": "Local lo manchi pantalu - Dhara stable.", "Malayalam": "Local il nalla vilavu - Vila stable.", "Kannada": "Local alli olle bele - Bele stable.", "Hindi": "Local me achhi fasal - Daam stable hai."},
-    "Ladies Finger (Vendakkai)": {"Tamil": "Demand adhigam aana Supply normal.", "English": "Demand is high but Supply is normal.", "Telugu": "Demand ekkuva kani Supply normal.", "Malayalam": "Demand kooduthal pakshe Supply normal.", "Kannada": "Demand jasthi aadre Supply normal.", "Hindi": "Demand zyada hai par Supply normal hai."},
-    "Cabbage (Muttai Kosu)": {"Tamil": "Season time - Nalla Supply, Vilai kuravu.", "English": "Season time - Good supply, Low price.", "Telugu": "Season time - Manchi Supply, Thakkuva Dhara.", "Malayalam": "Season time - Nalla Supply, Kurava Vila.", "Kannada": "Season time - Olle Supply, Kadime Bele.", "Hindi": "Season time - Achha Supply, Kam Daam."},
-    "Beans (Beans)": {"Tamil": "Hill Station la Mazhai - Supply kuravu.", "English": "Rain in Hill Station - Low supply.", "Telugu": "Hill Station lo Vaanam - Thakkuva Supply.", "Malayalam": "Hill Station il Mazha - Kurava Supply.", "Kannada": "Hill Station alli Male - Kadime Supply.", "Hindi": "Hill Station me Baarish - Kam Supply."},
-    "Beetroot": {"Tamil": "Supply stable ah irukku.", "English": "Supply is stable.", "Telugu": "Supply stable ga undi.", "Malayalam": "Supply stable aanu.", "Kannada": "Supply stable agide.", "Hindi": "Supply stable hai."},
-    "Cauliflower": {"Tamil": "Season - Vilai kurainthullathu.", "English": "Season - Price decreased.", "Telugu": "Season - Dhara thaggindi.", "Malayalam": "Season - Vila kuranju.", "Kannada": "Season - Bele kadimeyagide.", "Hindi": "Season - Daam kam hua hai."},
-}
-
-veg_price = {"Onion (Vengayam)": 32, "Tomato (Thakkali)": 28, "Potato (Urulaikizhangu)": 40, "Carrot (Carrot)": 45, "Brinjal (Kathirikkai)": 35, "Ladies Finger (Vendakkai)": 30, "Cabbage (Muttai Kosu)": 22, "Beans (Beans)": 55, "Beetroot": 38, "Cauliflower": 30}
+base_price = VEGS[veg_key]["price"]
+final_price = int(base_price * city_price[city_key])
 
 st.title(T["title"])
 st.write(T["subtitle"])
 st.divider()
 
-veg_name = st.selectbox(T["veg"], list(veg_price.keys()))
-base_price = veg_price[veg_name]
-final_price = int(base_price * city_price[city])
-
 col1, col2 = st.columns(2)
 with col1:
-    st.metric(label=f"{veg_name} - {city}", value=f"₹{final_price} {T['per']}")
+    st.metric(label=f"{veg_sel_display} - {city_sel_display}", value=f"₹{final_price} {T['per']}")
     st.success(f"✅ {T['price']}: ₹{final_price}")
-    st.info(f"{T['climate']}: {CLIMATE[city][lang_choice]}")
-    st.warning(f"{T['reason']}: {REASON[veg_name][lang_choice]}")
+    st.info(f"{T['climate']}: {CLIMATE[city_key][lang_choice]}")
+    st.warning(f"{T['reason']}: {REASON[veg_key][lang_choice]}")
     st.button(f"🛒 {T['shop']}")
 
 with col2:
-    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    days = T["days"]
     prices = [final_price-6, final_price-4, final_price-2, final_price+2, final_price-1, final_price+3, final_price]
     df = pd.DataFrame({"Day": days, "Price": prices})
     fig = px.line(df, x="Day", y="Price", markers=True, title=T["graph"])
