@@ -2,12 +2,10 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from gtts import gTTS
-from pydub import AudioSegment
 import io
 
 st.set_page_config(page_title="VELAAN", page_icon="🥬", layout="wide")
 
-# AI VOICE LANG - Roman Text ku English Voice thaan Nalla Kekkum
 VOICE_LANG = {"Tamil": "ta", "Tanglish": "en", "English": "en", "Telugu": "te", "Telugu English": "en", "Malayalam": "ml", "Manglish": "en", "Kannada": "kn", "Kannada English": "en", "Hindi": "hi", "Hinglish": "en"}
 
 LANG = {
@@ -109,20 +107,14 @@ with col1:
     st.warning(f"{T['reason']}: {REASON[veg_key][lang_choice]}")
     st.button(f"🛒 {T['shop']}")
 
-    # --- AI VOICE - SUPER VEGAM 1.8x ---
     if st.button(T["ai_btn"]):
-        speak_text = f"{AI_EXTRA[lang_choice]} {city_sel_display} {T['price']} {veg_sel_display} {final_price} {T['per']}. {T['climate']} {CLIMATE[city_key][lang_choice]}. {T['reason']} {REASON[veg_key][lang_choice]}. {AI_EXTRA[lang_choice]}"
+        speak_text = f"{AI_EXTRA[lang_choice]} {city_sel_display} {T['price']} {veg_sel_display} {final_price} {T['per']}. {T['climate']} {CLIMATE[city_key][lang_choice]}. {T['reason']} {REASON[veg_key][lang_choice]}."
         tts = gTTS(text=speak_text, lang=VOICE_LANG[lang_choice], slow=False)
         audio_bytes = io.BytesIO()
         tts.write_to_fp(audio_bytes)
         audio_bytes.seek(0)
-        sound = AudioSegment.from_file(audio_bytes, format="mp3")
-        fast_sound = sound.speedup(playback_speed=1.8)
-        out = io.BytesIO()
-        fast_sound.export(out, format="mp3")
-        out.seek(0)
         st.success(T["ai_listen"])
-        st.audio(out, format="audio/mp3")
+        st.audio(audio_bytes, format="audio/mp3")
 
 with col2:
     days = T["days"]
