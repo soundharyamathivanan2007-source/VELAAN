@@ -1,66 +1,82 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from datetime import datetime, timedelta
-import random
 
+# --- PAGE SETUP ---
 st.set_page_config(page_title="VELAAN", page_icon="🥬", layout="wide")
 
-# --- DATA - Excel illa, Ingaye irukku ---
-# Chennai Market Price Data
-DATA = {
-    "Onion": {"price": 40, "unit": "kg", "trend": [32, 35, 34, 38, 40, 42, 40], "market": "Koyambedu"},
-    "Tomato": {"price": 28, "unit": "kg", "trend": [20, 22, 25, 30, 28, 26, 28], "market": "Koyambedu"},
-    "Potato": {"price": 35, "unit": "kg", "trend": [30, 32, 33, 34, 35, 35, 35], "market": "Koyambedu"},
-    "Brinjal": {"price": 30, "unit": "kg", "trend": [25, 28, 30, 32, 30, 29, 30], "market": "Koyambedu"},
-    "Carrot": {"price": 45, "unit": "kg", "trend": [40, 42, 44, 45, 46, 45, 45], "market": "Koyambedu"},
-    "Beans": {"price": 55, "unit": "kg", "trend": [50, 52, 55, 58, 55, 54, 55], "market": "Koyambedu"},
-    "Cabbage": {"price": 22, "unit": "kg", "trend": [18, 20, 22, 24, 22, 21, 22], "market": "Koyambedu"},
-    "Cauliflower": {"price": 38, "unit": "kg", "trend": [32, 34, 36, 38, 37, 38, 38], "market": "Koyambedu"},
-    "Ladies Finger": {"price": 32, "unit": "kg", "trend": [28, 30, 32, 34, 32, 31, 32], "market": "Koyambedu"},
-    "Green Chilli": {"price": 60, "unit": "kg", "trend": [55, 58, 60, 62, 60, 59, 60], "market": "Koyambedu"},
+# --- LANGUAGE DICTIONARY ---
+LANG = {
+    "Tamil": {
+        "title": "🥬 VELAAN - Unave Paadhukaappu",
+        "subtitle": "Dhinamum Unmaiyaana Vilaiyil Saththana Unavu!",
+        "select_lang": "Mozhi Thervu Seyyavum",
+        "select_city": "Nagaraththai Thervu Seyyavum",
+        "select_veg": "Kaaikari Thervu Seyyavum",
+        "price_today": "Indru Vilai",
+        "per_kg": " / Kg",
+        "graph_title": "7 Naal Vilai Nilai",
+        "shop": "Kadail Vangavum",
+        "footer": "Velaan - Vivasayigalukkaga"
+    },
+    "English": {
+        "title": "🥬 VELAAN - Food Security",
+        "subtitle": "Healthy Food at Daily Fair Price!",
+        "select_lang": "Select Language",
+        "select_city": "Select City",
+        "select_veg": "Select Vegetable",
+        "price_today": "Today's Price",
+        "per_kg": " / Kg",
+        "graph_title": "7 Days Price Trend",
+        "shop": "Buy in Shop",
+        "footer": "Velaan - For Farmers"
+    }
 }
 
-st.title("🥬 VELAAN")
-st.subheader("Smart Food Security & Vegetable Price Prediction - Chennai")
-st.markdown("---")
+# --- SIDEBAR - LANGUAGE & CITY ---
+lang_choice = st.sidebar.selectbox("Language / Mozhi", ["Tamil", "English"])
+T = LANG[lang_choice]
 
-# Sidebar
-st.sidebar.header("🔍 Select Vegetable")
-veg = st.sidebar.selectbox("Vegetable ah Choose pannu", list(DATA.keys()))
-days = st.sidebar.slider("Evlo Naal Prediction venum?", 1, 7, 3)
+city = st.sidebar.selectbox(T["select_city"], ["Chennai", "Madurai", "Coimbatore", "Trichy", "Salem"])
 
-info = DATA[veg]
+# City ku etha maari Vilai konjam maarum
+city_price = {"Chennai": 1.0, "Madurai": 0.9, "Coimbatore": 0.95, "Trichy": 0.88, "Salem": 0.85}
 
-# Top Cards
-c1, c2, c3 = st.columns(3)
-c1.metric(f"{veg} - Innaiku Price", f"Rs. {info['price']}/- per {info['unit']}")
-c2.metric("Market", info['market'])
-# Simple Prediction - last price + small change
-pred_price = info['price'] + random.randint(-2, 4)
-c3.metric(f"Naalaiku Prediction", f"Rs. {pred_price}/-")
+# --- DATA - EXCEL ILLA, INGEYE IRUKKU ---
+veg_data = {
+    "Onion (Vengayam)": 32,
+    "Tomato (Thakkali)": 28,
+    "Potato (Urulaikizhangu)": 40,
+    "Carrot (Carrot)": 45,
+    "Brinjal (Kathirikkai)": 35,
+    "Ladies Finger (Vendakkai)": 30,
+    "Cabbage (Muttai Kosu)": 22,
+    "Beans (Beans)": 55,
+}
 
-st.markdown("---")
+# --- MAIN UI ---
+st.title(T["title"])
+st.write(T["subtitle"])
+st.divider()
 
-# Graph - Last 7 days
-dates = [(datetime.now() - timedelta(days=i)).strftime("%d %b") for i in range(6, -1, -1)]
-df = pd.DataFrame({"Date": dates, "Price": info['trend']})
-fig = px.line(df, x="Date", y="Price", markers=True, title=f"{veg} - Last 7 Days Price Trend")
-st.plotly_chart(fig, use_container_width=True)
+veg_name = st.selectbox(T["select_veg"], list(veg_data.keys()))
 
-# Future Prediction Table
-st.subheader(f"📈 Next {days} Days Prediction")
-future = []
-p = info['price']
-for i in range(1, days+1):
-    p = p + random.randint(-2, 3)
-    future.append({"Date": (datetime.now() + timedelta(days=i)).strftime("%d %b %Y"), "Predicted Price": f"Rs. {p}/-"})
-st.table(pd.DataFrame(future))
+base_price = veg_data[veg_name]
+final_price = int(base_price * city_price[city])
 
-# All Vegetables Table
-st.subheader("🥦 Chennai - All Vegetables Today Price")
-all_data = [{"Vegetable": k, "Price": f"Rs. {v['price']}/- per {v['unit']}", "Market": v['market']} for k, v in DATA.items()]
-st.dataframe(pd.DataFrame(all_data), use_container_width=True)
+col1, col2 = st.columns(2)
+with col1:
+    st.metric(label=f"{veg_name} - {city}", value=f"₹{final_price} {T['per_kg']}")
+    st.success(f"✅ {T['price_today']}: ₹{final_price}")
+    st.button(f"🛒 {T['shop']}")
 
-st.markdown("---")
-st.caption("VELAAN | Made by Soundharya | No Excel Needed - Data Inside App")
+with col2:
+    # 7 Naal Graph ku Sample Data
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    prices = [final_price-6, final_price-4, final_price-2, final_price+2, final_price-1, final_price+3, final_price]
+    df = pd.DataFrame({"Day": days, "Price": prices})
+    fig = px.line(df, x="Day", y="Price", markers=True, title=T["graph_title"])
+    st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+st.caption(T["footer"])
